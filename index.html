@@ -203,44 +203,63 @@ html.motion .rv.in{opacity:1;transform:none}
 .shot{transition:border-color .15s ease-out}
 .shot:hover{border-color:var(--line-2)}
 
-/* demo block: looping invoice table */
-.demo{padding:96px 0;border-top:1px solid var(--line);background:var(--bg)}
-.demo-in{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}
-.demo-copy h2{font-family:var(--serif);font-weight:500;font-size:40px;line-height:1.5;margin:0 0 18px}
-.demo-cap{color:var(--ink-2);font-size:16px;line-height:1.9;min-height:60px;transition:opacity .12s ease}
-.demo-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
-.demo-bar{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}
-.demo-title{font-size:13.5px;font-weight:600;color:var(--ink)}
-.demo-live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-3)}
-.demo-live i{width:6px;height:6px;border-radius:50%;background:#1E9E6A;display:inline-block}
-.demo-head,.drow{display:grid;grid-template-columns:1.05fr 1.15fr .95fr .95fr;gap:12px;align-items:center;padding:0 18px}
-.demo-head{height:34px;font-size:11.5px;color:var(--ink-3);background:var(--bg-2);border-bottom:1px solid var(--line)}
-.demo-view{height:270px;overflow:hidden}
+/* demo block: one quiet card that keeps updating */
+.demo{padding:104px 0;border-top:1px solid var(--line);background:var(--bg)}
+.demo-in{max-width:700px;margin:0 auto}
+.demo-card{background:#fff;border-radius:16px;padding:16px 0;box-shadow:0 1px 2px rgba(17,24,39,.04),0 18px 40px -20px rgba(17,24,39,.16)}
+.demo-view{height:280px;overflow:hidden}
 .demo-track{will-change:transform}
-.drow{height:54px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-2)}
-.drow:last-child{border-bottom:0}
-.st{display:inline-flex;align-items:center;justify-self:start;padding:3px 9px;border-radius:999px;font-size:11.5px;white-space:nowrap}
-.st-sent{background:#F1F7F3;color:#1E6B45}
-.st-review{background:#FDF3E6;color:#8A5A17}
-.damt{color:var(--ink);font-weight:500}
-@media (max-width:900px){
-  .demo{padding:64px 0}
-  .demo-in{grid-template-columns:1fr;gap:28px}
-  .demo-copy h2{font-size:30px;line-height:1.5}
-  .demo-cap{min-height:0;font-size:15px}
-  .demo-head,.drow{grid-template-columns:1fr .9fr .9fr;padding:0 14px}
-  .demo-head>span:nth-child(2),.drow>span:nth-child(2){display:none}
-}
-.demo-cap strong{display:block;font-family:var(--serif);font-weight:600;font-size:26px;line-height:1.5;color:var(--ink);margin-bottom:8px}
-.demo-cap span{display:block}
-@media (max-width:900px){.demo-cap strong{font-size:21px;line-height:1.55}}
-
-/* syncing row: spinner sits in a fixed slot so the row never shifts */
-.dnum{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.drow{display:grid;grid-template-columns:1.02fr .9fr .92fr 1.24fr;gap:12px;align-items:center;height:56px;padding:0 26px;box-sizing:border-box;font-size:13px;color:var(--ink-2)}
+.drow:not(:last-child){border-bottom:1px solid rgba(17,24,39,.055)}
+.drow.is-out{opacity:0;transition:opacity .26s linear}
+.dnum{display:inline-flex;align-items:center;gap:8px;min-width:0;font-size:12.5px;color:#8A8A92}
 .spin{width:14px;height:14px;flex:0 0 14px;display:inline-flex;align-items:center;justify-content:center;opacity:0;transition:opacity .12s linear}
 .drow.is-syncing .spin{opacity:1}
-.spin svg{width:13px;height:13px;fill:#8A8A92;animation:spin 900ms linear infinite}
-.st-sync{background:#F1F2F4;color:#4E4E55}
+.spin svg{width:13px;height:13px;fill:#9A9AA2;animation:spin 900ms linear infinite}
+.st{display:inline-flex;align-items:center;justify-self:start;padding:3px 8px;border-radius:5px;font-size:12px;line-height:1.5;white-space:nowrap}
+.st-sent{background:#EEF7F1;color:#1E7A4B}
+.st-review{background:#FCF0E6;color:#B0511B}
+.st-sync{background:#F3F3F5;color:#6E6E76}
+.damt{justify-self:center;color:var(--ink);font-size:13px;white-space:nowrap}
+.dcust{justify-self:end;display:inline-flex;align-items:center;gap:9px;min-width:0;max-width:100%;color:var(--ink);font-size:13px}
+.dcust .name{white-space:nowrap}
+.dchip{flex:0 0 22px;width:22px;height:22px;border-radius:6px;font-size:11px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;letter-spacing:0}
+.c0{background:#DCEDE3;color:#1F5F43}
+.c1{background:#E6E1F4;color:#4B3E86}
+.c2{background:#DCEAF5;color:#24557F}
+.c3{background:#F8E7D4;color:#8A5316}
+.c4{background:#DCEDEF;color:#1E5A60}
+.c5{background:#F0E1E7;color:#7A3B52}
+.c6{background:#E4EBD8;color:#4A5A1F}
+.demo-cap{margin:24px 0 0;font-size:15px;line-height:1.75;color:#71717A;min-height:52px;transition:opacity .12s ease}
+.demo-cap strong{display:block;font-weight:500;color:#33333A;margin-bottom:2px}
+
+/* tablet: smaller type, still four columns */
+@media (max-width:640px){
+  .demo{padding:64px 0}
+  .demo-card{border-radius:14px;padding:10px 0}
+  .demo-view{height:240px}
+  .drow{grid-template-columns:.98fr .84fr .9fr 1.2fr;gap:8px;height:48px;padding:0 16px;font-size:12px}
+  .dnum{font-size:11.5px;gap:6px}
+  .spin{width:12px;height:12px;flex:0 0 12px}
+  .spin svg{width:11px;height:11px}
+  .st{font-size:11px;padding:2px 6px}
+  .damt,.dcust{font-size:12px}
+  .dcust{gap:7px}
+  .dchip{flex:0 0 18px;width:18px;height:18px;font-size:10px;border-radius:5px}
+  .demo-cap{font-size:14px;line-height:1.8;margin-top:20px;min-height:0}
+}
+
+/* narrow phone: the customer name gets its own line instead of being cut */
+@media (max-width:420px){
+  .demo-view{height:300px}
+  .drow{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;height:60px;padding:9px 15px}
+  .dnum{order:1;font-size:11.5px}
+  .st{order:2;font-size:11px}
+  .damt{order:3;margin-inline-start:auto;font-size:12px}
+  .dcust{order:4;flex:0 0 100%;justify-self:start;margin-top:3px;font-size:12px;color:var(--ink-2)}
+  .dchip{display:none}
+}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion: reduce){
   .spin svg{animation:none}
@@ -362,28 +381,19 @@ html.motion .rv.in{opacity:1;transform:none}
 
   <section class="demo" id="demo">
     <div class="wrap demo-in">
-      <div class="demo-copy">
-        <span class="tag">شوف الحركة</span>
-        <h2>شوف الشغل وهو ماشي</h2>
-        <p class="demo-cap" data-demo-cap><strong data-demo-claim>الفاتورة بتتسجل على العميل</strong><span data-demo-sub>بسعره هو، وبتتخصم من رصيد المخزون في نفس اللحظة.</span></p>
-      </div>
       <div class="demo-card" data-demo>
-        <div class="demo-bar">
-          <span class="demo-title">أحدث الفواتير</span>
-          <span class="demo-live"><i></i> تحديث مباشر</span>
-        </div>
-        <div class="demo-head"><span>رقم الفاتورة</span><span>العميل</span><span>الحالة</span><span>الإجمالي</span></div>
         <div class="demo-view">
           <div class="demo-track" data-demo-track>
-            <div class="drow"><span class="dnum"><span class="spin"></span><span class="num">INV001060</span></span><span>بقالة الحاج سيد</span><span class="st st-review">تحتاج مراجعة</span><span class="num damt">9,275.30 ج.م</span></div>
-            <div class="drow"><span class="dnum"><span class="spin"></span><span class="num">INV001059</span></span><span>موبايلات السلام</span><span class="st st-sent">مرسلة</span><span class="num damt">8,640.00 ج.م</span></div>
-            <div class="drow"><span class="dnum"><span class="spin"></span><span class="num">INV001058</span></span><span>توزيع الأغذية الشرقية</span><span class="st st-sent">مرسلة</span><span class="num damt">19,340.80 ج.م</span></div>
-            <div class="drow"><span class="dnum"><span class="spin"></span><span class="num">INV001057</span></span><span>سوبر ماركت النور</span><span class="st st-sent">مرسلة</span><span class="num damt">6,218.40 ج.م</span></div>
-            <div class="drow"><span class="dnum"><span class="spin"></span><span class="num">INV001056</span></span><span>شركة النيل للتوريدات</span><span class="st st-review">تحتاج مراجعة</span><span class="num damt">17,650.40 ج.م</span></div>
-            <div class="drow"><span class="dnum"><span class="spin"></span><span class="num">INV001055</span></span><span>مخازن الدلتا</span><span class="st st-sent">مرسلة</span><span class="num damt">4,671.40 ج.م</span></div>
+            <div class="drow"><span class="dnum"><span class="spin"></span><span class="num">INV001060</span></span><span class="st st-review">تحتاج مراجعة</span><span class="num damt">9,275.30 ج.م</span><span class="dcust"><span class="dchip c3">ب</span><span class="name">بقالة الحاج سيد</span></span></div>
+            <div class="drow"><span class="dnum"><span class="spin"></span><span class="num">INV001059</span></span><span class="st st-sent">مرسلة</span><span class="num damt">8,640.00 ج.م</span><span class="dcust"><span class="dchip c2">م</span><span class="name">موبايلات السلام</span></span></div>
+            <div class="drow"><span class="dnum"><span class="spin"></span><span class="num">INV001058</span></span><span class="st st-sent">مرسلة</span><span class="num damt">19,340.80 ج.م</span><span class="dcust"><span class="dchip c1">ت</span><span class="name">توزيع الأغذية الشرقية</span></span></div>
+            <div class="drow"><span class="dnum"><span class="spin"></span><span class="num">INV001057</span></span><span class="st st-sent">مرسلة</span><span class="num damt">6,218.40 ج.م</span><span class="dcust"><span class="dchip c0">س</span><span class="name">سوبر ماركت النور</span></span></div>
+            <div class="drow"><span class="dnum"><span class="spin"></span><span class="num">INV001056</span></span><span class="st st-review">تحتاج مراجعة</span><span class="num damt">17,650.40 ج.م</span><span class="dcust"><span class="dchip c6">ش</span><span class="name">شركة النيل للتوريدات</span></span></div>
+            <div class="drow"><span class="dnum"><span class="spin"></span><span class="num">INV001055</span></span><span class="st st-sent">مرسلة</span><span class="num damt">4,671.40 ج.م</span><span class="dcust"><span class="dchip c5">م</span><span class="name">مخازن الدلتا</span></span></div>
           </div>
         </div>
       </div>
+      <p class="demo-cap" data-demo-cap><strong data-demo-claim>الفاتورة بتتسجل على العميل</strong><span data-demo-sub>بسعره هو، وبتتخصم من رصيد المخزون في نفس اللحظة.</span></p>
     </div>
   </section>
 
@@ -583,9 +593,11 @@ html.motion .rv.in{opacity:1;transform:none}
   // customers, and each customer's amount only changes once its previous
   // invoice has left the table.
   function rowFor(num) {
-    var c = CUSTOMERS[num % N];
+    var i = num % N;
+    var c = CUSTOMERS[i];
     return {
       num: 'INV' + pad(num),
+      chip: i,
       customer: c.name,
       amount: c.amounts[Math.floor(num / N) % c.amounts.length],
       state: num % 4 === 0 ? 'review' : 'sent'
@@ -597,9 +609,10 @@ html.motion .rv.in{opacity:1;transform:none}
     var label = state === 'sync' ? 'جاري المزامنة' : (state === 'sent' ? 'مرسلة' : 'تحتاج مراجعة');
     return '<div class="drow' + (syncing ? ' is-syncing' : '') + '">' +
       '<span class="dnum"><span class="spin">' + SYNC_ICON + '</span><span class="num">' + r.num + '</span></span>' +
-      '<span>' + r.customer + '</span>' +
       '<span class="st st-' + state + '">' + label + '</span>' +
-      '<span class="num damt">' + r.amount + ' ج.م</span></div>';
+      '<span class="num damt">' + r.amount + ' ج.م</span>' +
+      '<span class="dcust"><span class="dchip c' + r.chip + '">' + r.customer.charAt(0) + '</span>' +
+      '<span class="name">' + r.customer + '</span></span></div>';
   }
 
   // the first paint: newest at the top, numbers counting down to the buffer row
@@ -641,9 +654,16 @@ html.motion .rv.in{opacity:1;transform:none}
     newest += 1;
     var r = rowFor(newest);
 
-    // park the track one row up, slide the new row in, then drop the tail
+    // the oldest row fades out at the bottom while the new one slides in on top
+    var leaving = track.lastElementChild;
+    if (leaving) leaving.classList.add('is-out');
+
+    // the row height changes with the breakpoint, so measure it, never assume
+    var first = track.firstElementChild;
+    var rowH = first ? Math.round(first.getBoundingClientRect().height) : ROW;
+
     track.style.transition = 'none';
-    track.style.transform = 'translateY(-' + ROW + 'px)';
+    track.style.transform = 'translateY(-' + rowH + 'px)';
     track.insertAdjacentHTML('afterbegin', rowHtml(r, true));
     void track.offsetHeight;
     track.style.transition = 'transform 420ms cubic-bezier(.31,.325,0,.92)';
@@ -651,7 +671,7 @@ html.motion .rv.in{opacity:1;transform:none}
 
     var fresh = track.firstElementChild;
     window.setTimeout(function () {
-      if (track.lastElementChild) track.removeChild(track.lastElementChild);
+      if (leaving && leaving.parentNode === track) track.removeChild(leaving);
     }, 440);
     window.setTimeout(function () { settle(fresh, r); }, 1600);
 
