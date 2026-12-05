@@ -235,6 +235,17 @@ html.motion .rv.in{opacity:1;transform:none}
 .demo-cap span{display:block}
 @media (max-width:900px){.demo-cap strong{font-size:21px;line-height:1.55}}
 
+/* syncing row: spinner sits in a fixed slot so the row never shifts */
+.dnum{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.spin{width:14px;height:14px;flex:0 0 14px;display:inline-flex;align-items:center;justify-content:center;opacity:0;transition:opacity .12s linear}
+.drow.is-syncing .spin{opacity:1}
+.spin svg{width:13px;height:13px;fill:#8A8A92;animation:spin 900ms linear infinite}
+.st-sync{background:#F1F2F4;color:#4E4E55}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){
+  .spin svg{animation:none}
+}
+
 </style>
 </head>
 <body>
@@ -364,11 +375,11 @@ html.motion .rv.in{opacity:1;transform:none}
         <div class="demo-head"><span>رقم الفاتورة</span><span>العميل</span><span>الحالة</span><span>الإجمالي</span></div>
         <div class="demo-view">
           <div class="demo-track" data-demo-track>
-        <div class="drow"><span class="num">INV001054</span><span>مخازن الدلتا</span><span class="st st-sent">مرسلة</span><span class="num damt">4,671.40 ج.م</span></div>
-        <div class="drow"><span class="num">INV001053</span><span>مكتب النخبة</span><span class="st st-review">تحتاج مراجعة</span><span class="num damt">2,949.26 ج.م</span></div>
-        <div class="drow"><span class="num">INV001052</span><span>موبايلات السلام</span><span class="st st-sent">مرسلة</span><span class="num damt">5,288.15 ج.م</span></div>
-        <div class="drow"><span class="num">INV001051</span><span>توزيع الأغذية الشرقية</span><span class="st st-sent">مرسلة</span><span class="num damt">28,577.62 ج.م</span></div>
-        <div class="drow"><span class="num">INV001050</span><span>بقالة الحاج سيد</span><span class="st st-sent">مرسلة</span><span class="num damt">12,480.00 ج.م</span></div>
+            <div class="drow"><span class="dnum"><span class="spin"></span><span class="num">INV001054</span></span><span>مخازن الدلتا</span><span class="st st-sent">مرسلة</span><span class="num damt">4,671.40 ج.م</span></div>
+            <div class="drow"><span class="dnum"><span class="spin"></span><span class="num">INV001053</span></span><span>مكتب النخبة</span><span class="st st-review">تحتاج مراجعة</span><span class="num damt">2,949.26 ج.م</span></div>
+            <div class="drow"><span class="dnum"><span class="spin"></span><span class="num">INV001052</span></span><span>موبايلات السلام</span><span class="st st-sent">مرسلة</span><span class="num damt">5,288.15 ج.م</span></div>
+            <div class="drow"><span class="dnum"><span class="spin"></span><span class="num">INV001051</span></span><span>توزيع الأغذية الشرقية</span><span class="st st-sent">مرسلة</span><span class="num damt">28,577.62 ج.م</span></div>
+            <div class="drow"><span class="dnum"><span class="spin"></span><span class="num">INV001050</span></span><span>بقالة الحاج سيد</span><span class="st st-sent">مرسلة</span><span class="num damt">12,480.00 ج.م</span></div>
           </div>
         </div>
       </div>
@@ -553,17 +564,45 @@ html.motion .rv.in{opacity:1;transform:none}
     ['التقارير من نفس البيانات', 'أرباح ومبيعات وأعمار ديون، كلها من الحركة اللي اتسجلت خلاص.']
   ];
 
-  function rowHtml(r) {
+  var SYNC_ICON = '<svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-160q-134 0-227-93t-93-227q0-134 93-227t227-93q69 0 132 28.5T720-690v-110h80v280H520v-80h168q-32-56-87.5-88T480-720q-100 0-170 70t-70 170q0 100 70 170t170 70q77 0 139-44t87-116h84q-28 106-114 173t-196 67Z"/></svg>';
+
+  function rowHtml(r, syncing) {
     var sent = r[2] === 'sent';
-    return '<div class="drow"><span class="num">' + r[0] + '</span><span>' + r[1] + '</span>' +
-      '<span class="st st-' + (sent ? 'sent' : 'review') + '">' + (sent ? 'مرسلة' : 'تحتاج مراجعة') + '</span>' +
+    var state = syncing ? 'sync' : (sent ? 'sent' : 'review');
+    var label = syncing ? 'جاري المزامنة' : (sent ? 'مرسلة' : 'تحتاج مراجعة');
+    return '<div class="drow' + (syncing ? ' is-syncing' : '') + '">' +
+      '<span class="dnum"><span class="spin">' + SYNC_ICON + '</span><span class="num">' + r[0] + '</span></span>' +
+      '<span>' + r[1] + '</span>' +
+      '<span class="st st-' + state + '">' + label + '</span>' +
       '<span class="num damt">' + r[3] + ' ج.م</span></div>';
+  }
+
+  // put a row into the syncing state (spinner + neutral pill)
+  function markSyncing(row) {
+    if (!row) return;
+    row.classList.add('is-syncing');
+    var pill = row.querySelector('.st');
+    if (pill) {
+      pill.className = 'st st-sync';
+      pill.textContent = 'جاري المزامنة';
+    }
+  }
+
+  // a row that just arrived syncs for a moment, then settles
+  function settle(row) {
+    if (!row || !row.classList.contains('is-syncing')) return;
+    var pill = row.querySelector('.st');
+    row.classList.remove('is-syncing');
+    if (pill) {
+      pill.className = 'st st-sent';
+      pill.textContent = 'مرسلة';
+    }
   }
 
   // keep one buffer row below the fold so a shift never leaves a gap
   var next = 0;
   if (track.children.length < 6) {
-    track.insertAdjacentHTML('beforeend', rowHtml(invoices[0]));
+    track.insertAdjacentHTML('beforeend', rowHtml(invoices[0], false));
     next = 1;
   }
   var capIndex = 0;
@@ -590,8 +629,12 @@ html.motion .rv.in{opacity:1;transform:none}
       track.style.transition = 'none';
       track.style.transform = 'translateY(0)';
       if (track.firstElementChild) track.removeChild(track.firstElementChild);
-      track.insertAdjacentHTML('beforeend', rowHtml(invoices[next % invoices.length]));
+      track.insertAdjacentHTML('beforeend', rowHtml(invoices[next % invoices.length], false));
       next++;
+      // the row that just became visible starts syncing, then settles
+      var visible = track.children[track.children.length - 2];
+      markSyncing(visible);
+      window.setTimeout(function () { settle(visible); }, 1600);
       // force reflow so the reset is not animated
       void track.offsetHeight;
       fadeCaption();
@@ -641,4 +684,4 @@ html.motion .rv.in{opacity:1;transform:none}
 
 </script>
 </body>
-          </html>
+  </html>
