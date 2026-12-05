@@ -560,7 +560,12 @@ html.motion .rv.in{opacity:1;transform:none}
       '<span class="num damt">' + r[3] + ' ج.م</span></div>';
   }
 
-  var next = 5;            // next invoice index to append
+  // keep one buffer row below the fold so a shift never leaves a gap
+  var next = 0;
+  if (track.children.length < 6) {
+    track.insertAdjacentHTML('beforeend', rowHtml(invoices[0]));
+    next = 1;
+  }
   var capIndex = 0;
   var timer = null;
   var paused = false;
@@ -636,4 +641,4 @@ html.motion .rv.in{opacity:1;transform:none}
 
 </script>
 </body>
-  </html>
+            </html>
