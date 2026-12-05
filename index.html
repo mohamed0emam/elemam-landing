@@ -203,6 +203,38 @@ html.motion .rv.in{opacity:1;transform:none}
 .shot{transition:border-color .15s ease-out}
 .shot:hover{border-color:var(--line-2)}
 
+/* demo block: looping invoice table */
+.demo{padding:96px 0;border-top:1px solid var(--line);background:var(--bg)}
+.demo-in{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}
+.demo-copy h2{font-family:var(--serif);font-weight:500;font-size:40px;line-height:1.5;margin:0 0 18px}
+.demo-cap{color:var(--ink-2);font-size:16px;line-height:1.9;min-height:60px;transition:opacity .18s ease}
+.demo-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
+.demo-bar{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}
+.demo-title{font-size:13.5px;font-weight:600;color:var(--ink)}
+.demo-live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-3)}
+.demo-live i{width:6px;height:6px;border-radius:50%;background:#1E9E6A;display:inline-block}
+.demo-head,.drow{display:grid;grid-template-columns:1.05fr 1.15fr .95fr .95fr;gap:12px;align-items:center;padding:0 18px}
+.demo-head{height:34px;font-size:11.5px;color:var(--ink-3);background:var(--bg-2);border-bottom:1px solid var(--line)}
+.demo-view{height:270px;overflow:hidden}
+.demo-track{will-change:transform}
+.drow{height:54px;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink-2)}
+.drow:last-child{border-bottom:0}
+.st{display:inline-flex;align-items:center;justify-self:start;padding:3px 9px;border-radius:999px;font-size:11.5px;white-space:nowrap}
+.st-sent{background:#F1F7F3;color:#1E6B45}
+.st-review{background:#FDF3E6;color:#8A5A17}
+.damt{color:var(--ink);font-weight:500}
+@media (max-width:900px){
+  .demo{padding:64px 0}
+  .demo-in{grid-template-columns:1fr;gap:28px}
+  .demo-copy h2{font-size:30px;line-height:1.5}
+  .demo-cap{min-height:0;font-size:15px}
+  .demo-head,.drow{grid-template-columns:1fr .9fr .9fr;padding:0 14px}
+  .demo-head span:nth-child(2),.drow span:nth-child(2){display:none}
+}
+.demo-cap strong{display:block;font-family:var(--serif);font-weight:600;font-size:26px;line-height:1.5;color:var(--ink);margin-bottom:8px}
+.demo-cap span{display:block}
+@media (max-width:900px){.demo-cap strong{font-size:21px;line-height:1.55}}
+
 </style>
 </head>
 <body>
@@ -316,6 +348,33 @@ html.motion .rv.in{opacity:1;transform:none}
     </div>
   </section>
 
+
+  <section class="demo" id="demo">
+    <div class="wrap demo-in">
+      <div class="demo-copy">
+        <span class="tag">شوف الحركة</span>
+        <h2>شوف الشغل وهو ماشي</h2>
+        <p class="demo-cap" data-demo-cap><strong data-demo-claim>الفاتورة بتتسجل على العميل</strong><span data-demo-sub>بسعره هو، وبتتخصم من رصيد المخزون في نفس اللحظة.</span></p>
+      </div>
+      <div class="demo-card" data-demo>
+        <div class="demo-bar">
+          <span class="demo-title">أحدث الفواتير</span>
+          <span class="demo-live"><i></i> تحديث مباشر</span>
+        </div>
+        <div class="demo-head"><span>رقم الفاتورة</span><span>العميل</span><span>الحالة</span><span>الإجمالي</span></div>
+        <div class="demo-view">
+          <div class="demo-track" data-demo-track>
+        <div class="drow"><span class="num">INV001054</span><span>ويب فلو</span><span class="st st-sent">مرسلة</span><span class="num damt">4,671.40 ج.م</span></div>
+        <div class="drow"><span class="num">INV001053</span><span>لوم</span><span class="st st-review">تحتاج مراجعة</span><span class="num damt">2,949.26 ج.م</span></div>
+        <div class="drow"><span class="num">INV001052</span><span>فيجما</span><span class="st st-sent">مرسلة</span><span class="num damt">5,288.15 ج.م</span></div>
+        <div class="drow"><span class="num">INV001051</span><span>إنتركوم</span><span class="st st-sent">مرسلة</span><span class="num damt">28,577.62 ج.م</span></div>
+        <div class="drow"><span class="num">INV001050</span><span>دروب بوكس</span><span class="st st-sent">مرسلة</span><span class="num damt">12,480.00 ج.م</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="screens" id="screens">
     <div class="wrap">
       <div class="screens-head">
@@ -422,6 +481,8 @@ html.motion .rv.in{opacity:1;transform:none}
     tag('.screens-grid .shot', 0, 60, true);
     tag('.offline-txt', 0, 0);
     tag('.offline-panel', 60, 0);
+    tag('.demo-copy', 0, 0);
+    tag('.demo-card', 0, 60);
     tag('.cta-in', 0, 0);
 
     root.classList.add('motion');
@@ -457,5 +518,122 @@ html.motion .rv.in{opacity:1;transform:none}
 })();
 
 </script>
+<script defer>
+(function () {
+  var card = document.querySelector('[data-demo]');
+  if (!card) return;
+  var track = card.querySelector('[data-demo-track]');
+  var cap = document.querySelector('[data-demo-cap]');
+  var claim = document.querySelector('[data-demo-claim]');
+  var sub = document.querySelector('[data-demo-sub]');
+  var view = card.querySelector('.demo-view');
+  if (!track || !view) return;
+
+  var ROW = 54;
+  var STEP = 2200;
+  var invoices = [
+    ['INV001059', 'نووشن لابز', 'sent', '4,903.60'],
+    ['INV001058', 'إنتركوم', 'review', '28,577.62'],
+    ['INV001057', 'فيجما', 'sent', '5,288.15'],
+    ['INV001056', 'دروب بوكس', 'sent', '12,480.00'],
+    ['INV001055', 'لوم', 'sent', '2,949.26'],
+    ['INV001054', 'ويب فلو', 'sent', '4,671.40'],
+    ['INV001053', 'لوم', 'sent', '2,949.26'],
+    ['INV001052', 'فيجما', 'review', '5,288.15'],
+    ['INV001051', 'إنتركوم', 'sent', '28,577.62'],
+    ['INV001050', 'دروب بوكس', 'sent', '12,480.00'],
+    ['INV001049', 'نووشن لابز', 'sent', '4,903.60'],
+    ['INV001048', 'ويب فلو', 'review', '4,671.40']
+  ];
+  var captions = [
+    ['الفاتورة بتتسجل على العميل', 'بسعره هو، وبتتخصم من رصيد المخزون في نفس اللحظة.'],
+    ['الكاشير بيكمل والنت قاطع', 'البيع بيتسجل على الجهاز، وأول ما النت يرجع بيترفع لوحده.'],
+    ['كل صنف برصيده', 'أرصدة لكل صنف ولكل مخزن، والباركود بيخصم من الرصيد أول ما يتقرأ.'],
+    ['الخزينة والقيد ماشيين مع بعض', 'كل حركة بيع بتوصل للخزينة وللقيد اليومي من غير إدخال تاني.'],
+    ['التقارير من نفس البيانات', 'أرباح ومبيعات وأعمار ديون، كلها من الحركة اللي اتسجلت خلاص.']
+  ];
+
+  function rowHtml(r) {
+    var sent = r[2] === 'sent';
+    return '<div class="drow"><span class="num">' + r[0] + '</span><span>' + r[1] + '</span>' +
+      '<span class="st st-' + (sent ? 'sent' : 'review') + '">' + (sent ? 'مرسلة' : 'تحتاج مراجعة') + '</span>' +
+      '<span class="num damt">' + r[3] + ' ج.م</span></div>';
+  }
+
+  var next = 5;            // next invoice index to append
+  var capIndex = 0;
+  var timer = null;
+  var paused = false;
+  var running = false;
+
+  function fadeCaption() {
+    if (!cap) return;
+    capIndex = (capIndex + 1) % captions.length;
+    cap.style.opacity = '0';
+    window.setTimeout(function () {
+      if (claim) claim.textContent = captions[capIndex][0];
+      if (sub) sub.textContent = captions[capIndex][1];
+      cap.style.opacity = '1';
+    }, 180);
+  }
+
+  function step() {
+    if (paused || !running) return;
+    track.style.transition = 'transform 420ms cubic-bezier(.31,.325,0,.92)';
+    track.style.transform = 'translateY(-' + ROW + 'px)';
+    window.setTimeout(function () {
+      track.style.transition = 'none';
+      track.style.transform = 'translateY(0)';
+      if (track.firstElementChild) track.removeChild(track.firstElementChild);
+      track.insertAdjacentHTML('beforeend', rowHtml(invoices[next % invoices.length]));
+      next++;
+      // force reflow so the reset is not animated
+      void track.offsetHeight;
+      fadeCaption();
+    }, 440);
+  }
+
+  function start() {
+    if (running || paused) return;
+    running = true;
+    timer = window.setInterval(step, STEP);
+  }
+
+  function stop() {
+    running = false;
+    if (timer) window.clearInterval(timer);
+    timer = null;
+  }
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) {
+    track.style.transition = 'none';
+    return;
+  }
+
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          paused = false;
+          start();
+        } else {
+          paused = true;
+          stop();
+        }
+      });
+    }, { threshold: 0.25 });
+    io.observe(card);
+  } else {
+    start();
+  }
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stop();
+    else if (!paused) start();
+  });
+})();
+
+</script>
 </body>
-     </html>
+  </html>
