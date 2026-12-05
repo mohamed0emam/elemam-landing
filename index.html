@@ -207,7 +207,7 @@ html.motion .rv.in{opacity:1;transform:none}
 .demo{padding:96px 0;border-top:1px solid var(--line);background:var(--bg)}
 .demo-in{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}
 .demo-copy h2{font-family:var(--serif);font-weight:500;font-size:40px;line-height:1.5;margin:0 0 18px}
-.demo-cap{color:var(--ink-2);font-size:16px;line-height:1.9;min-height:60px;transition:opacity .18s ease}
+.demo-cap{color:var(--ink-2);font-size:16px;line-height:1.9;min-height:60px;transition:opacity .12s ease}
 .demo-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden}
 .demo-bar{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line)}
 .demo-title{font-size:13.5px;font-weight:600;color:var(--ink)}
@@ -364,11 +364,11 @@ html.motion .rv.in{opacity:1;transform:none}
         <div class="demo-head"><span>رقم الفاتورة</span><span>العميل</span><span>الحالة</span><span>الإجمالي</span></div>
         <div class="demo-view">
           <div class="demo-track" data-demo-track>
-        <div class="drow"><span class="num">INV001054</span><span>ويب فلو</span><span class="st st-sent">مرسلة</span><span class="num damt">4,671.40 ج.م</span></div>
-        <div class="drow"><span class="num">INV001053</span><span>لوم</span><span class="st st-review">تحتاج مراجعة</span><span class="num damt">2,949.26 ج.م</span></div>
-        <div class="drow"><span class="num">INV001052</span><span>فيجما</span><span class="st st-sent">مرسلة</span><span class="num damt">5,288.15 ج.م</span></div>
-        <div class="drow"><span class="num">INV001051</span><span>إنتركوم</span><span class="st st-sent">مرسلة</span><span class="num damt">28,577.62 ج.م</span></div>
-        <div class="drow"><span class="num">INV001050</span><span>دروب بوكس</span><span class="st st-sent">مرسلة</span><span class="num damt">12,480.00 ج.م</span></div>
+        <div class="drow"><span class="num">INV001054</span><span>مخازن الدلتا</span><span class="st st-sent">مرسلة</span><span class="num damt">4,671.40 ج.م</span></div>
+        <div class="drow"><span class="num">INV001053</span><span>مكتب النخبة</span><span class="st st-review">تحتاج مراجعة</span><span class="num damt">2,949.26 ج.م</span></div>
+        <div class="drow"><span class="num">INV001052</span><span>موبايلات السلام</span><span class="st st-sent">مرسلة</span><span class="num damt">5,288.15 ج.م</span></div>
+        <div class="drow"><span class="num">INV001051</span><span>توزيع الأغذية الشرقية</span><span class="st st-sent">مرسلة</span><span class="num damt">28,577.62 ج.م</span></div>
+        <div class="drow"><span class="num">INV001050</span><span>بقالة الحاج سيد</span><span class="st st-sent">مرسلة</span><span class="num damt">12,480.00 ج.م</span></div>
           </div>
         </div>
       </div>
@@ -532,18 +532,18 @@ html.motion .rv.in{opacity:1;transform:none}
   var ROW = 54;
   var STEP = 2200;
   var invoices = [
-    ['INV001059', 'نووشن لابز', 'sent', '4,903.60'],
-    ['INV001058', 'إنتركوم', 'review', '28,577.62'],
-    ['INV001057', 'فيجما', 'sent', '5,288.15'],
-    ['INV001056', 'دروب بوكس', 'sent', '12,480.00'],
-    ['INV001055', 'لوم', 'sent', '2,949.26'],
-    ['INV001054', 'ويب فلو', 'sent', '4,671.40'],
-    ['INV001053', 'لوم', 'sent', '2,949.26'],
-    ['INV001052', 'فيجما', 'review', '5,288.15'],
-    ['INV001051', 'إنتركوم', 'sent', '28,577.62'],
-    ['INV001050', 'دروب بوكس', 'sent', '12,480.00'],
-    ['INV001049', 'نووشن لابز', 'sent', '4,903.60'],
-    ['INV001048', 'ويب فلو', 'review', '4,671.40']
+    ['INV001059', 'سوبر ماركت النور', 'sent', '4,903.60'],
+    ['INV001058', 'توزيع الأغذية الشرقية', 'review', '28,577.62'],
+    ['INV001057', 'موبايلات السلام', 'sent', '5,288.15'],
+    ['INV001056', 'بقالة الحاج سيد', 'sent', '12,480.00'],
+    ['INV001055', 'مكتب النخبة', 'sent', '2,949.26'],
+    ['INV001054', 'مخازن الدلتا', 'sent', '4,671.40'],
+    ['INV001053', 'مكتب النخبة', 'sent', '2,949.26'],
+    ['INV001052', 'موبايلات السلام', 'review', '5,288.15'],
+    ['INV001051', 'توزيع الأغذية الشرقية', 'sent', '28,577.62'],
+    ['INV001050', 'بقالة الحاج سيد', 'sent', '12,480.00'],
+    ['INV001049', 'سوبر ماركت النور', 'sent', '4,903.60'],
+    ['INV001048', 'مخازن الدلتا', 'review', '4,671.40']
   ];
   var captions = [
     ['الفاتورة بتتسجل على العميل', 'بسعره هو، وبتتخصم من رصيد المخزون في نفس اللحظة.'],
@@ -574,12 +574,12 @@ html.motion .rv.in{opacity:1;transform:none}
   function fadeCaption() {
     if (!cap) return;
     capIndex = (capIndex + 1) % captions.length;
-    cap.style.opacity = '0';
+    cap.style.opacity = '0.45';
     window.setTimeout(function () {
       if (claim) claim.textContent = captions[capIndex][0];
       if (sub) sub.textContent = captions[capIndex][1];
       cap.style.opacity = '1';
-    }, 180);
+    }, 120);
   }
 
   function step() {
@@ -641,4 +641,4 @@ html.motion .rv.in{opacity:1;transform:none}
 
 </script>
 </body>
-            </html>
+          </html>
