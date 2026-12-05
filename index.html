@@ -229,7 +229,7 @@ html.motion .rv.in{opacity:1;transform:none}
   .demo-copy h2{font-size:30px;line-height:1.5}
   .demo-cap{min-height:0;font-size:15px}
   .demo-head,.drow{grid-template-columns:1fr .9fr .9fr;padding:0 14px}
-  .demo-head span:nth-child(2),.drow span:nth-child(2){display:none}
+  .demo-head>span:nth-child(2),.drow>span:nth-child(2){display:none}
 }
 .demo-cap strong{display:block;font-family:var(--serif);font-weight:600;font-size:26px;line-height:1.5;color:var(--ink);margin-bottom:8px}
 .demo-cap span{display:block}
@@ -375,11 +375,12 @@ html.motion .rv.in{opacity:1;transform:none}
         <div class="demo-head"><span>رقم الفاتورة</span><span>العميل</span><span>الحالة</span><span>الإجمالي</span></div>
         <div class="demo-view">
           <div class="demo-track" data-demo-track>
-            <div class="drow"><span class="dnum"><span class="spin"></span><span class="num">INV001054</span></span><span>مخازن الدلتا</span><span class="st st-sent">مرسلة</span><span class="num damt">4,671.40 ج.م</span></div>
-            <div class="drow"><span class="dnum"><span class="spin"></span><span class="num">INV001053</span></span><span>مكتب النخبة</span><span class="st st-review">تحتاج مراجعة</span><span class="num damt">2,949.26 ج.م</span></div>
-            <div class="drow"><span class="dnum"><span class="spin"></span><span class="num">INV001052</span></span><span>موبايلات السلام</span><span class="st st-sent">مرسلة</span><span class="num damt">5,288.15 ج.م</span></div>
-            <div class="drow"><span class="dnum"><span class="spin"></span><span class="num">INV001051</span></span><span>توزيع الأغذية الشرقية</span><span class="st st-sent">مرسلة</span><span class="num damt">28,577.62 ج.م</span></div>
-            <div class="drow"><span class="dnum"><span class="spin"></span><span class="num">INV001050</span></span><span>بقالة الحاج سيد</span><span class="st st-sent">مرسلة</span><span class="num damt">12,480.00 ج.م</span></div>
+            <div class="drow"><span class="dnum"><span class="spin"></span><span class="num">INV001060</span></span><span>بقالة الحاج سيد</span><span class="st st-review">تحتاج مراجعة</span><span class="num damt">9,275.30 ج.م</span></div>
+            <div class="drow"><span class="dnum"><span class="spin"></span><span class="num">INV001059</span></span><span>موبايلات السلام</span><span class="st st-sent">مرسلة</span><span class="num damt">8,640.00 ج.م</span></div>
+            <div class="drow"><span class="dnum"><span class="spin"></span><span class="num">INV001058</span></span><span>توزيع الأغذية الشرقية</span><span class="st st-sent">مرسلة</span><span class="num damt">19,340.80 ج.م</span></div>
+            <div class="drow"><span class="dnum"><span class="spin"></span><span class="num">INV001057</span></span><span>سوبر ماركت النور</span><span class="st st-sent">مرسلة</span><span class="num damt">6,218.40 ج.م</span></div>
+            <div class="drow"><span class="dnum"><span class="spin"></span><span class="num">INV001056</span></span><span>شركة النيل للتوريدات</span><span class="st st-review">تحتاج مراجعة</span><span class="num damt">17,650.40 ج.م</span></div>
+            <div class="drow"><span class="dnum"><span class="spin"></span><span class="num">INV001055</span></span><span>مخازن الدلتا</span><span class="st st-sent">مرسلة</span><span class="num damt">4,671.40 ج.م</span></div>
           </div>
         </div>
       </div>
@@ -542,20 +543,22 @@ html.motion .rv.in{opacity:1;transform:none}
 
   var ROW = 54;
   var STEP = 2200;
-  var invoices = [
-    ['INV001059', 'سوبر ماركت النور', 'sent', '4,903.60'],
-    ['INV001058', 'توزيع الأغذية الشرقية', 'review', '28,577.62'],
-    ['INV001057', 'موبايلات السلام', 'sent', '5,288.15'],
-    ['INV001056', 'بقالة الحاج سيد', 'sent', '12,480.00'],
-    ['INV001055', 'مكتب النخبة', 'sent', '2,949.26'],
-    ['INV001054', 'مخازن الدلتا', 'sent', '4,671.40'],
-    ['INV001053', 'مكتب النخبة', 'sent', '2,949.26'],
-    ['INV001052', 'موبايلات السلام', 'review', '5,288.15'],
-    ['INV001051', 'توزيع الأغذية الشرقية', 'sent', '28,577.62'],
-    ['INV001050', 'بقالة الحاج سيد', 'sent', '12,480.00'],
-    ['INV001049', 'سوبر ماركت النور', 'sent', '4,903.60'],
-    ['INV001048', 'مخازن الدلتا', 'review', '4,671.40']
+  var VISIBLE = 5; // rows the window shows; one more sits below as a buffer
+
+  // Each customer has its own amounts and the pools do not overlap, so two
+  // rows on screen can never carry the same total. There are seven customers
+  // and the track never holds more than seven rows (five visible, one entering,
+  // one leaving), so the same customer never appears twice on screen either.
+  var CUSTOMERS = [
+    { name: 'سوبر ماركت النور', amounts: ['4,903.60', '6,218.40', '3,845.75'] },
+    { name: 'توزيع الأغذية الشرقية', amounts: ['28,577.62', '19,340.80', '33,715.25'] },
+    { name: 'موبايلات السلام', amounts: ['5,288.15', '8,640.00', '14,320.00'] },
+    { name: 'بقالة الحاج سيد', amounts: ['12,480.00', '9,275.30', '7,190.45'] },
+    { name: 'مكتب النخبة', amounts: ['2,949.26', '5,630.10', '1,875.80'] },
+    { name: 'مخازن الدلتا', amounts: ['4,671.40', '11,205.00', '6,940.35'] },
+    { name: 'شركة النيل للتوريدات', amounts: ['17,650.40', '9,840.25', '21,300.00'] }
   ];
+
   var captions = [
     ['الفاتورة بتتسجل على العميل', 'بسعره هو، وبتتخصم من رصيد المخزون في نفس اللحظة.'],
     ['الكاشير بيكمل والنت قاطع', 'البيع بيتسجل على الجهاز، وأول ما النت يرجع بيترفع لوحده.'],
@@ -566,45 +569,55 @@ html.motion .rv.in{opacity:1;transform:none}
 
   var SYNC_ICON = '<svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M480-160q-134 0-227-93t-93-227q0-134 93-227t227-93q69 0 132 28.5T720-690v-110h80v280H520v-80h168q-32-56-87.5-88T480-720q-100 0-170 70t-70 170q0 100 70 170t170 70q77 0 139-44t87-116h84q-28 106-114 173t-196 67Z"/></svg>';
 
+  var newest = 1060; // the invoice number at the top of the list
+  var N = CUSTOMERS.length;
+
+  function pad(n) {
+    var s = String(n);
+    while (s.length < 6) s = '0' + s;
+    return s;
+  }
+
+  // Every row is derived from its invoice number, so the list is a pure
+  // sequence: seven consecutive numbers always land on seven different
+  // customers, and each customer's amount only changes once its previous
+  // invoice has left the table.
+  function rowFor(num) {
+    var c = CUSTOMERS[num % N];
+    return {
+      num: 'INV' + pad(num),
+      customer: c.name,
+      amount: c.amounts[Math.floor(num / N) % c.amounts.length],
+      state: num % 4 === 0 ? 'review' : 'sent'
+    };
+  }
+
   function rowHtml(r, syncing) {
-    var sent = r[2] === 'sent';
-    var state = syncing ? 'sync' : (sent ? 'sent' : 'review');
-    var label = syncing ? 'جاري المزامنة' : (sent ? 'مرسلة' : 'تحتاج مراجعة');
+    var state = syncing ? 'sync' : r.state;
+    var label = state === 'sync' ? 'جاري المزامنة' : (state === 'sent' ? 'مرسلة' : 'تحتاج مراجعة');
     return '<div class="drow' + (syncing ? ' is-syncing' : '') + '">' +
-      '<span class="dnum"><span class="spin">' + SYNC_ICON + '</span><span class="num">' + r[0] + '</span></span>' +
-      '<span>' + r[1] + '</span>' +
+      '<span class="dnum"><span class="spin">' + SYNC_ICON + '</span><span class="num">' + r.num + '</span></span>' +
+      '<span>' + r.customer + '</span>' +
       '<span class="st st-' + state + '">' + label + '</span>' +
-      '<span class="num damt">' + r[3] + ' ج.م</span></div>';
+      '<span class="num damt">' + r.amount + ' ج.م</span></div>';
   }
 
-  // put a row into the syncing state (spinner + neutral pill)
-  function markSyncing(row) {
+  // the first paint: newest at the top, numbers counting down to the buffer row
+  function seed() {
+    var html = '';
+    for (var i = 0; i < VISIBLE + 1; i += 1) html += rowHtml(rowFor(newest - i), false);
+    track.innerHTML = html;
+  }
+
+  function settle(row, r) {
     if (!row) return;
-    row.classList.add('is-syncing');
-    var pill = row.querySelector('.st');
-    if (pill) {
-      pill.className = 'st st-sync';
-      pill.textContent = 'جاري المزامنة';
-    }
-  }
-
-  // a row that just arrived syncs for a moment, then settles
-  function settle(row) {
-    if (!row || !row.classList.contains('is-syncing')) return;
-    var pill = row.querySelector('.st');
     row.classList.remove('is-syncing');
-    if (pill) {
-      pill.className = 'st st-sent';
-      pill.textContent = 'مرسلة';
-    }
+    var pill = row.querySelector('.st');
+    if (!pill) return;
+    pill.className = 'st st-' + r.state;
+    pill.textContent = r.state === 'sent' ? 'مرسلة' : 'تحتاج مراجعة';
   }
 
-  // keep one buffer row below the fold so a shift never leaves a gap
-  var next = 0;
-  if (track.children.length < 6) {
-    track.insertAdjacentHTML('beforeend', rowHtml(invoices[0], false));
-    next = 1;
-  }
   var capIndex = 0;
   var timer = null;
   var paused = false;
@@ -621,24 +634,28 @@ html.motion .rv.in{opacity:1;transform:none}
     }, 120);
   }
 
+  // A new invoice lands on top and the oldest one drops off the bottom, so the
+  // list reads newest-first at every moment, mid-transition included.
   function step() {
     if (paused || !running) return;
-    track.style.transition = 'transform 420ms cubic-bezier(.31,.325,0,.92)';
+    newest += 1;
+    var r = rowFor(newest);
+
+    // park the track one row up, slide the new row in, then drop the tail
+    track.style.transition = 'none';
     track.style.transform = 'translateY(-' + ROW + 'px)';
+    track.insertAdjacentHTML('afterbegin', rowHtml(r, true));
+    void track.offsetHeight;
+    track.style.transition = 'transform 420ms cubic-bezier(.31,.325,0,.92)';
+    track.style.transform = 'translateY(0)';
+
+    var fresh = track.firstElementChild;
     window.setTimeout(function () {
-      track.style.transition = 'none';
-      track.style.transform = 'translateY(0)';
-      if (track.firstElementChild) track.removeChild(track.firstElementChild);
-      track.insertAdjacentHTML('beforeend', rowHtml(invoices[next % invoices.length], false));
-      next++;
-      // the row that just became visible starts syncing, then settles
-      var visible = track.children[track.children.length - 2];
-      markSyncing(visible);
-      window.setTimeout(function () { settle(visible); }, 1600);
-      // force reflow so the reset is not animated
-      void track.offsetHeight;
-      fadeCaption();
+      if (track.lastElementChild) track.removeChild(track.lastElementChild);
     }, 440);
+    window.setTimeout(function () { settle(fresh, r); }, 1600);
+
+    fadeCaption();
   }
 
   function start() {
@@ -652,6 +669,8 @@ html.motion .rv.in{opacity:1;transform:none}
     if (timer) window.clearInterval(timer);
     timer = null;
   }
+
+  seed();
 
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduce) {
